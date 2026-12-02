@@ -1,0 +1,1561 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI NEXUS // Interactive Frontier Intelligence Hub</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for clean tech icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#060913',
+                        slateDark: '#0D1324',
+                        neonCyan: '#00F0FF',
+                        neonPurple: '#8B5CF6',
+                        neonEmerald: '#10B981',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Glassmorphism & Futuristic Utilities */
+        body {
+            background-color: #060913;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(13, 19, 36, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+        }
+        .glass-card-hover {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .glass-card-hover:hover {
+            border-color: rgba(0, 240, 255, 0.4);
+            box-shadow: 0 12px 40px -10px rgba(0, 240, 255, 0.2);
+            transform: translateY(-3px);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #00F0FF 0%, #8B5CF6 50%, #EC4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .grid-bg {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060913;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00F0FF;
+        }
+        /* Blinking Cursor for Streaming Playground */
+        .typing-cursor::after {
+            content: '▋';
+            display: inline-block;
+            color: #00F0FF;
+            animation: blink 1s step-start infinite;
+            margin-left: 2px;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-neonCyan selection:text-obsidian grid-bg">
+
+    <!-- Toast Notification Container (Replaces alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 left-0 right-0 z-40 glass-card border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Logo -->
+                <a href="#hero" class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-neonCyan to-neonPurple flex items-center justify-center text-obsidian font-bold text-lg shadow-lg shadow-neonCyan/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-atom"></i>
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-white">AI<span class="text-neonCyan font-mono">.NEXUS</span></span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:flex items-center space-x-1">
+                    <a href="#timeline" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-neonCyan hover:bg-white/5 transition-colors">Evolution Timeline</a>
+                    <a href="#concepts" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-neonCyan hover:bg-white/5 transition-colors">Concepts Explorer</a>
+                    <a href="#playground" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-neonCyan hover:bg-white/5 transition-colors">Prompt Playground</a>
+                    <a href="#ethics" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-neonCyan hover:bg-white/5 transition-colors">Ethics & Literacy</a>
+                </div>
+
+                <!-- Right Action & Mobile Menu Button -->
+                <div class="flex items-center gap-3">
+                    <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        2026 FRONTIER EDITION
+                    </span>
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 focus:outline-none">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden glass-card border-t border-white/10 px-4 pt-2 pb-4 space-y-1">
+            <a href="#timeline" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:text-neonCyan hover:bg-white/5">1. Evolution Timeline</a>
+            <a href="#concepts" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:text-neonCyan hover:bg-white/5">2. AI Concepts Explorer</a>
+            <a href="#playground" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:text-neonCyan hover:bg-white/5">3. Prompt Playground</a>
+            <a href="#ethics" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:text-neonCyan hover:bg-white/5">4. Ethics & Literacy Quiz</a>
+        </div>
+    </nav>
+
+    <!-- 1. HERO SECTION WITH INTERACTIVE NEURAL PARTICLE CANVAS -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden">
+        <!-- Interactive Canvas Background -->
+        <canvas id="neural-canvas" class="absolute inset-0 w-full h-full pointer-events-auto z-0"></canvas>
+        
+        <!-- Ambient Radial Glows -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-neonCyan/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-neonPurple/15 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <!-- Hero Content Overlay -->
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center pointer-events-none">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card border border-neonCyan/30 text-neonCyan text-xs sm:text-sm font-mono mb-6 animate-float pointer-events-auto">
+                <i class="fa-solid fa-sparkles"></i>
+                <span>Decoding Artificial Intelligence: From Perceptrons to Reasoning Agents</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-6 leading-tight">
+                Master the Architecture of <br class="hidden sm:block" />
+                <span class="gradient-text">Modern Intelligence</span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-base sm:text-lg lg:text-xl text-slate-300 mb-10 leading-relaxed font-light">
+                Explore interactive neural breakthroughs, dissect frontier architectures like RAG and Reasoning Models, simulate real-time agent workflows, and benchmark your AI safety literacy.
+            </p>
+
+            <!-- Quick Navigation CTAs -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pointer-events-auto">
+                <a href="#playground" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-neonCyan to-blue-500 text-obsidian font-bold text-sm sm:text-base shadow-lg shadow-neonCyan/25 hover:shadow-neonCyan/40 hover:scale-105 transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-terminal"></i>
+                    Launch Prompt Playground
+                </a>
+                <a href="#timeline" class="w-full sm:w-auto px-7 py-3.5 rounded-xl glass-card text-white font-semibold text-sm sm:text-base border border-white/15 hover:border-neonCyan/50 hover:bg-white/10 transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-timeline text-neonCyan"></i>
+                    Explore AI Timeline
+                </a>
+            </div>
+
+            <!-- Live Key Metrics Ticker -->
+            <div class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto pointer-events-auto">
+                <div class="glass-card rounded-2xl p-4 text-center">
+                    <div class="text-2xl sm:text-3xl font-bold font-mono text-neonCyan">1958–2026</div>
+                    <div class="text-xs text-slate-400 mt-1">68 Years of Evolution</div>
+                </div>
+                <div class="glass-card rounded-2xl p-4 text-center">
+                    <div class="text-2xl sm:text-3xl font-bold font-mono text-neonPurple">10M+</div>
+                    <div class="text-xs text-slate-400 mt-1">Token Context Windows</div>
+                </div>
+                <div class="glass-card rounded-2xl p-4 text-center">
+                    <div class="text-2xl sm:text-3xl font-bold font-mono text-emerald-400">System-2</div>
+                    <div class="text-xs text-slate-400 mt-1">Test-Time Compute Reasoning</div>
+                </div>
+                <div class="glass-card rounded-2xl p-4 text-center">
+                    <div class="text-2xl sm:text-3xl font-bold font-mono text-pink-400">Agentic</div>
+                    <div class="text-xs text-slate-400 mt-1">Autonomous Tool Execution</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. INTERACTIVE AI EVOLUTION TIMELINE -->
+    <section id="timeline" class="py-20 sm:py-28 relative border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-neonCyan font-mono text-xs uppercase tracking-widest">// CHRONOLOGY OF INTELLIGENCE</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Interactive AI Evolution Timeline</h2>
+                </div>
+                <p class="text-slate-400 text-sm sm:text-base max-w-md">
+                    Select any milestone node below to inspect its architectural breakthrough, core paper, and paradigm impact.
+                </p>
+            </div>
+
+            <!-- Horizontal Interactive Timeline Selector -->
+            <div class="relative mb-10">
+                <div class="flex overflow-x-auto pb-4 gap-3 sm:gap-4 no-scrollbar" id="timeline-nodes">
+                    <!-- Populated via JavaScript -->
+                </div>
+            </div>
+
+            <!-- Milestone Detail Inspector Card -->
+            <div id="timeline-detail-card" class="glass-card rounded-3xl p-6 sm:p-10 border border-neonCyan/20 transition-all duration-300">
+                <!-- Populated dynamically via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. FILTERABLE & SEARCHABLE AI CONCEPTS & GLOSSARY EXPLORER -->
+    <section id="concepts" class="py-20 sm:py-28 relative border-t border-white/5 bg-slateDark/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-neonPurple font-mono text-xs uppercase tracking-widest">// ARCHITECTURAL KNOWLEDGE BASE</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">AI Concepts & Glossary Explorer</h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-3">
+                    Filter modern AI paradigms, search technical terms, and toggle visual architecture diagrams to understand how frontier systems operate under the hood.
+                </p>
+            </div>
+
+            <!-- Search & Filter Controls -->
+            <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 mb-8">
+                <!-- Search Input -->
+                <div class="relative flex-1 max-w-md">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <input 
+                        type="text" 
+                        id="concept-search" 
+                        placeholder="Search LLMs, RAG, Diffusion, Edge AI..." 
+                        class="w-full pl-11 pr-4 py-3 rounded-xl glass-card text-white placeholder-slate-400 text-sm focus:outline-none focus:border-neonCyan transition-colors"
+                    >
+                </div>
+
+                <!-- Category Pills -->
+                <div class="flex flex-wrap gap-2" id="concept-filters">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-neonCyan text-obsidian font-semibold transition-all">All Paradigms</button>
+                    <button data-filter="foundation" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass-card text-slate-300 hover:text-white transition-all">Foundation & Reasoning</button>
+                    <button data-filter="systems" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass-card text-slate-300 hover:text-white transition-all">RAG & Agentic Systems</button>
+                    <button data-filter="generative" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass-card text-slate-300 hover:text-white transition-all">Multimodal & Diffusion</button>
+                    <button data-filter="deployment" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass-card text-slate-300 hover:text-white transition-all">Edge & Efficiency</button>
+                </div>
+            </div>
+
+            <!-- Interactive Comparison Banner Toggle -->
+            <div class="mb-8 flex justify-end">
+                <button id="toggle-comparison-btn" class="px-4 py-2 rounded-xl glass-card border border-neonPurple/40 text-neonPurple hover:bg-neonPurple/10 text-xs sm:text-sm font-medium flex items-center gap-2 transition-all">
+                    <i class="fa-solid fa-code-compare"></i>
+                    <span>Compare Architectures (RAG vs. Fine-Tuning vs. Long-Context)</span>
+                </button>
+            </div>
+
+            <!-- Collapsible Architecture Comparison Matrix -->
+            <div id="comparison-matrix" class="hidden mb-10 glass-card rounded-2xl p-6 border border-neonPurple/30 overflow-x-auto">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-neonPurple"></i>
+                        Knowledge Injection Strategy Comparison
+                    </h3>
+                    <button id="close-comparison-btn" class="text-slate-400 hover:text-white p-1"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <table class="w-full text-left border-collapse min-w-[600px] text-sm">
+                    <thead>
+                        <tr class="border-b border-white/10 text-slate-300 font-mono text-xs">
+                            <th class="py-3 px-4">Dimension</th>
+                            <th class="py-3 px-4 text-neonCyan">RAG (Retrieval-Augmented)</th>
+                            <th class="py-3 px-4 text-neonPurple">Fine-Tuning (LoRA / SFT)</th>
+                            <th class="py-3 px-4 text-emerald-400">Long-Context Window (1M+ Tokens)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-white/5 text-slate-300">
+                        <tr>
+                            <td class="py-3 px-4 font-semibold text-white">Best Use Case</td>
+                            <td class="py-3 px-4">Dynamic, real-time proprietary databases & citations</td>
+                            <td class="py-3 px-4">Teaching specific tone, schema, or domain syntax</td>
+                            <td class="py-3 px-4">Holistic synthesis across entire codebases or books</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 font-semibold text-white">Data Freshness</td>
+                            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-xs">Instantaneous</span></td>
+                            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-xs">Static (Requires Retraining)</span></td>
+                            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-xs">Per-Session Injection</span></td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 font-semibold text-white">Hallucination Control</td>
+                            <td class="py-3 px-4">High (Grounded in retrieved chunks)</td>
+                            <td class="py-3 px-4">Moderate (Can still fabricate facts)</td>
+                            <td class="py-3 px-4">High (With context caching & attention)</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 font-semibold text-white">Inference Latency</td>
+                            <td class="py-3 px-4">Low–Medium (+Vector Search overhead)</td>
+                            <td class="py-3 px-4">Lowest (Zero extra prompt tokens)</td>
+                            <td class="py-3 px-4">Higher TTFT (Time-To-First-Token)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Concepts Grid -->
+            <div id="concepts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated dynamically via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. INTERACTIVE 'AI USE-CASE & PROMPT PLAYGROUND' SIMULATOR -->
+    <section id="playground" class="py-20 sm:py-28 relative border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-emerald-400 font-mono text-xs uppercase tracking-widest">// LIVE WORKFLOW SANDBOX</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">AI Use-Case & Prompt Playground</h2>
+                </div>
+                <p class="text-slate-400 text-sm sm:text-base max-w-md">
+                    Select an AI workflow persona, customize parameters or prompts, and watch simulated token streaming and structured reasoning in action.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left Control Panel (5 cols) -->
+                <div class="lg:col-span-5 glass-card rounded-3xl p-6 flex flex-col justify-between border border-white/10">
+                    <div>
+                        <label class="block text-xs font-mono uppercase text-slate-400 mb-3">1. Select AI Agent Persona</label>
+                        <div class="grid grid-cols-2 gap-2.5 mb-6" id="persona-selector">
+                            <button data-persona="code" class="persona-btn active p-3 rounded-xl border border-neonCyan bg-neonCyan/10 text-left transition-all">
+                                <div class="flex items-center gap-2 text-neonCyan font-semibold text-sm">
+                                    <i class="fa-solid fa-code"></i> Code Architect
+                                </div>
+                                <div class="text-[11px] text-slate-400 mt-1">AST Refactoring & Complexity</div>
+                            </button>
+                            <button data-persona="analyst" class="persona-btn p-3 rounded-xl border border-white/10 bg-white/5 hover:border-white/25 text-left transition-all">
+                                <div class="flex items-center gap-2 text-neonPurple font-semibold text-sm">
+                                    <i class="fa-solid fa-chart-line"></i> Data Analyst
+                                </div>
+                                <div class="text-[11px] text-slate-400 mt-1">SQL & Anomaly Synthesis</div>
+                            </button>
+                            <button data-persona="research" class="persona-btn p-3 rounded-xl border border-white/10 bg-white/5 hover:border-white/25 text-left transition-all">
+                                <div class="flex items-center gap-2 text-emerald-400 font-semibold text-sm">
+                                    <i class="fa-solid fa-microscope"></i> Research Agent
+                                </div>
+                                <div class="text-[11px] text-slate-400 mt-1">Multi-Step RAG & Citations</div>
+                            </button>
+                            <button data-persona="creative" class="persona-btn p-3 rounded-xl border border-white/10 bg-white/5 hover:border-white/25 text-left transition-all">
+                                <div class="flex items-center gap-2 text-pink-400 font-semibold text-sm">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i> Creative Director
+                                </div>
+                                <div class="text-[11px] text-slate-400 mt-1">Worldbuilding & Copywriting</div>
+                            </button>
+                        </div>
+
+                        <!-- Prompt Engineering Tip Box -->
+                        <div id="prompt-tip-box" class="mb-5 p-4 rounded-2xl bg-neonCyan/5 border border-neonCyan/20">
+                            <div class="flex items-center gap-2 text-xs font-mono text-neonCyan font-semibold mb-1">
+                                <i class="fa-solid fa-lightbulb"></i> PROMPT ENGINEERING TECHNIQUE
+                            </div>
+                            <p id="prompt-tip-text" class="text-xs text-slate-300 leading-relaxed">
+                                <strong>Role + Constraint + Output Schema:</strong> Explicitly defining the runtime environment and requesting Big-O analysis prevents generic boilerplate code.
+                            </p>
+                        </div>
+
+                        <!-- Prompt Editor -->
+                        <div class="mb-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <label for="playground-prompt" class="text-xs font-mono uppercase text-slate-400">2. Customize Prompt Input</label>
+                                <button id="reset-prompt-btn" class="text-xs text-neonCyan hover:underline">Reset Preset</button>
+                            </div>
+                            <textarea 
+                                id="playground-prompt" 
+                                rows="4" 
+                                class="w-full p-3.5 rounded-xl bg-obsidian/80 border border-white/15 text-slate-200 font-mono text-xs sm:text-sm focus:outline-none focus:border-neonCyan transition-colors resize-none"
+                            ></textarea>
+                        </div>
+
+                        <!-- Simulation Parameters -->
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div>
+                                <div class="flex justify-between text-xs text-slate-400 mb-1">
+                                    <span>Temperature</span>
+                                    <span id="temp-val" class="font-mono text-neonCyan">0.2</span>
+                                </div>
+                                <input id="temp-slider" type="range" min="0" max="1" step="0.1" value="0.2" class="w-full accent-neonCyan cursor-pointer">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs text-slate-400 mb-1">
+                                    <span>Reasoning Effort</span>
+                                    <span id="reasoning-val" class="font-mono text-neonPurple">High</span>
+                                </div>
+                                <select id="reasoning-select" class="w-full bg-obsidian border border-white/15 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none focus:border-neonPurple">
+                                    <option value="Fast">Fast (Zero-Shot)</option>
+                                    <option value="Balanced">Balanced (CoT)</option>
+                                    <option value="High" selected>High (System-2)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Run Simulation Button -->
+                    <button id="run-simulation-btn" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-neonCyan to-neonPurple text-obsidian font-bold text-sm sm:text-base shadow-lg shadow-neonCyan/20 hover:opacity-95 active:scale-[0.99] transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-play"></i>
+                        <span>Execute Inference Stream</span>
+                    </button>
+                </div>
+
+                <!-- Right Output Terminal (7 cols) -->
+                <div class="lg:col-span-7 glass-card rounded-3xl border border-white/10 flex flex-col overflow-hidden min-h-[460px]">
+                    <!-- Terminal Top Bar -->
+                    <div class="px-5 py-3.5 bg-obsidian/90 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                            <span class="ml-2 font-mono text-xs text-slate-400" id="terminal-model-badge">model: frontier-reasoner-v4</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span id="stream-metrics" class="font-mono text-xs text-emerald-400 hidden sm:inline">0 tokens | 0.0s</span>
+                            <button id="copy-output-btn" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-mono flex items-center gap-1.5 transition-colors">
+                                <i class="fa-regular fa-copy"></i> Copy
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Thinking Trace Accordion (Simulated System-2 Chain of Thought) -->
+                    <div id="thinking-trace-box" class="hidden px-5 py-3 bg-neonPurple/5 border-b border-neonPurple/20">
+                        <div class="flex items-center gap-2 text-xs font-mono text-neonPurple">
+                            <i class="fa-solid fa-brain animate-pulse"></i>
+                            <span id="thinking-status">Synthesizing reasoning chain...</span>
+                        </div>
+                        <p id="thinking-content" class="text-xs font-mono text-slate-400 mt-1.5 leading-relaxed"></p>
+                    </div>
+
+                    <!-- Streaming Output Area -->
+                    <div class="p-6 flex-1 overflow-y-auto font-mono text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-wrap" id="playground-output">
+                        <div class="h-full flex flex-col items-center justify-center text-center text-slate-500 py-12">
+                            <i class="fa-solid fa-microchip text-4xl mb-3 text-slate-600"></i>
+                            <p class="font-sans text-sm text-slate-400">Configure your prompt on the left and click <strong class="text-neonCyan">Execute Inference Stream</strong> to observe real-time token generation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. LIVE AI ETHICS & SAFETY CHECKLIST + INTERACTIVE AI LITERACY QUIZ -->
+    <section id="ethics" class="py-20 sm:py-28 relative border-t border-white/5 bg-slateDark/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-pink-400 font-mono text-xs uppercase tracking-widest">// GOVERNANCE, ALIGNMENT & LITERACY</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">AI Safety Checklist & Literacy Benchmark</h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-3">
+                    Deploying responsible AI requires technical safeguards and human critical thinking. Audit your workflow readiness and test your AI literacy.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Interactive Responsible AI Deployment Checklist (5 cols) -->
+                <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 border border-white/10">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-shield-halved text-emerald-400"></i>
+                            AI Governance Checklist
+                        </h3>
+                        <span id="checklist-score-badge" class="px-3 py-1 rounded-full font-mono text-xs bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                            0 / 6 Verified
+                        </span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-400 mb-6">
+                        Check off the safeguards implemented in your AI pipeline to calculate your Responsible AI Readiness Score.
+                    </p>
+
+                    <div class="space-y-3" id="ethics-checklist">
+                        <!-- Checklist items rendered via JS -->
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="mt-6 pt-5 border-t border-white/10">
+                        <div class="flex justify-between text-xs font-mono mb-2">
+                            <span class="text-slate-400">Safety Alignment Score</span>
+                            <span id="readiness-percent" class="text-emerald-400 font-bold">0%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-obsidian rounded-full overflow-hidden">
+                            <div id="readiness-bar" class="h-full bg-gradient-to-r from-emerald-400 to-neonCyan transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                        <p id="readiness-feedback" class="text-xs text-slate-400 mt-3 italic">
+                            Select items above to evaluate system safety posture.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Interactive AI Literacy Quiz (7 cols) -->
+                <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 border border-neonPurple/25 flex flex-col justify-between">
+                    <div id="quiz-container">
+                        <!-- Quiz Header -->
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="px-3 py-1 rounded-lg bg-neonPurple/15 text-neonPurple font-mono text-xs border border-neonPurple/30" id="quiz-progress-label">
+                                Question 1 of 5
+                            </span>
+                            <span class="font-mono text-xs text-slate-400" id="quiz-score-tracker">
+                                Score: 0
+                            </span>
+                        </div>
+
+                        <!-- Question Prompt -->
+                        <h3 id="quiz-question" class="text-lg sm:text-xl font-bold text-white mb-6 leading-snug">
+                            Loading question...
+                        </h3>
+
+                        <!-- Answer Options -->
+                        <div id="quiz-options" class="space-y-3 mb-6">
+                            <!-- Populated dynamically -->
+                        </div>
+
+                        <!-- Instant Explanation Feedback -->
+                        <div id="quiz-explanation" class="hidden p-4 rounded-2xl bg-white/5 border border-white/10 text-xs sm:text-sm text-slate-300 mb-6">
+                        </div>
+                    </div>
+
+                    <!-- Quiz Navigation Footer -->
+                    <div class="flex items-center justify-between pt-4 border-t border-white/10">
+                        <button id="restart-quiz-btn" class="text-xs font-mono text-slate-400 hover:text-white flex items-center gap-1.5">
+                            <i class="fa-solid fa-rotate-right"></i> Reset Quiz
+                        </button>
+                        <button id="next-question-btn" disabled class="px-6 py-2.5 rounded-xl bg-neonPurple text-white font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed hover:bg-purple-500 transition-all">
+                            Next Question <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/10 py-12 bg-obsidian">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-neonCyan to-neonPurple flex items-center justify-center text-obsidian font-bold">
+                    <i class="fa-solid fa-atom"></i>
+                </div>
+                <span class="font-bold text-lg text-white">AI<span class="text-neonCyan font-mono">.NEXUS</span></span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-400 text-center">
+                Interactive Artificial Intelligence Architecture, Evolution & Literacy Platform • Built for Modern Explorers.
+            </p>
+            <div class="flex items-center gap-4 text-slate-400">
+                <a href="#hero" class="hover:text-neonCyan transition-colors text-xs font-mono">BACK TO TOP ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // ==========================================
+            // UTILITY: TOAST NOTIFICATION (No alert())
+            // ==========================================
+            function showToast(message, type = 'info') {
+                const container = document.getElementById('toast-container');
+                const toast = document.createElement('div');
+                const colors = {
+                    info: 'border-neonCyan/50 text-neonCyan bg-slateDark/95',
+                    success: 'border-emerald-500/50 text-emerald-400 bg-slateDark/95',
+                    warning: 'border-amber-500/50 text-amber-400 bg-slateDark/95'
+                };
+                toast.className = `pointer-events-auto px-4 py-3 rounded-xl border backdrop-blur-md shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2.5 transform transition-all duration-300 translate-y-4 opacity-0 ${colors[type] || colors.info}`;
+                toast.innerHTML = `<i class="fa-solid fa-circle-info"></i><span>${message}</span>`;
+                container.appendChild(toast);
+
+                requestAnimationFrame(() => {
+                    toast.classList.remove('translate-y-4', 'opacity-0');
+                });
+
+                setTimeout(() => {
+                    toast.classList.add('translate-y-4', 'opacity-0');
+                    setTimeout(() => toast.remove(), 300);
+                }, 3000);
+            }
+
+            // ==========================================
+            // MOBILE NAVIGATION TOGGLE
+            // ==========================================
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // ==========================================
+            // 1. HERO INTERACTIVE NEURAL PARTICLE CANVAS
+            // ==========================================
+            const canvas = document.getElementById('neural-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            let mouse = { x: null, y: null, radius: 140 };
+
+            function resizeCanvas() {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                canvas.width = rect.width;
+                canvas.height = rect.height;
+                initParticles();
+            }
+
+            class Particle {
+                constructor(x, y, vx, vy, size, color) {
+                    this.x = x;
+                    this.y = y;
+                    this.vx = vx;
+                    this.vy = vy;
+                    this.size = size;
+                    this.color = color;
+                }
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+
+                    if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                    if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+
+                    // Subtle mouse repulsion/attraction
+                    if (mouse.x !== null && mouse.y !== null) {
+                        const dx = mouse.x - this.x;
+                        const dy = mouse.y - this.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < mouse.radius) {
+                            const force = (mouse.radius - dist) / mouse.radius;
+                            this.x -= (dx / dist) * force * 1.5;
+                            this.y -= (dy / dist) * force * 1.5;
+                        }
+                    }
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.fill();
+                }
+            }
+
+            function initParticles() {
+                particles = [];
+                const count = Math.min(Math.floor((canvas.width * canvas.height) / 14000), 95);
+                const palette = ['#00F0FF', '#8B5CF6', '#38BDF8', '#10B981'];
+                for (let i = 0; i < count; i++) {
+                    const size = Math.random() * 2 + 1;
+                    const x = Math.random() * canvas.width;
+                    const y = Math.random() * canvas.height;
+                    const vx = (Math.random() - 0.5) * 0.6;
+                    const vy = (Math.random() - 0.5) * 0.6;
+                    const color = palette[Math.floor(Math.random() * palette.length)];
+                    particles.push(new Particle(x, y, vx, vy, size, color));
+                }
+            }
+
+            function animateNeuralNetwork() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < particles.length; i++) {
+                    particles[i].update();
+                    particles[i].draw();
+
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+
+                        if (dist < 130) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = `rgba(0, 240, 255, ${(1 - dist / 130) * 0.22})`;
+                            ctx.lineWidth = 0.8;
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.stroke();
+                        }
+                    }
+
+                    // Connect to cursor
+                    if (mouse.x !== null && mouse.y !== null) {
+                        const dx = particles[i].x - mouse.x;
+                        const dy = particles[i].y - mouse.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < mouse.radius) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = `rgba(139, 92, 246, ${(1 - dist / mouse.radius) * 0.45})`;
+                            ctx.lineWidth = 1;
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(mouse.x, mouse.y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(animateNeuralNetwork);
+            }
+
+            canvas.addEventListener('mousemove', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                mouse.x = e.clientX - rect.left;
+                mouse.y = e.clientY - rect.top;
+            });
+            canvas.addEventListener('mouseleave', () => {
+                mouse.x = null;
+                mouse.y = null;
+            });
+            canvas.addEventListener('touchmove', (e) => {
+                if (e.touches.length > 0) {
+                    const rect = canvas.getBoundingClientRect();
+                    mouse.x = e.touches[0].clientX - rect.left;
+                    mouse.y = e.touches[0].clientY - rect.top;
+                }
+            }, { passive: true });
+            canvas.addEventListener('touchend', () => {
+                mouse.x = null;
+                mouse.y = null;
+            });
+
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+            animateNeuralNetwork();
+
+            // ==========================================
+            // 2. INTERACTIVE AI EVOLUTION TIMELINE DATA
+            // ==========================================
+            const timelineData = [
+                {
+                    year: '1958',
+                    era: 'Symbolic & Connectionist Roots',
+                    title: 'The Perceptron (Mark I)',
+                    creator: 'Frank Rosenblatt',
+                    badge: 'Neural Foundations',
+                    summary: 'The first trainable artificial neural network capable of binary visual pattern classification using weighted inputs and a step activation threshold.',
+                    breakthrough: 'Demonstrated that machines could learn weights from data rather than relying purely on hardcoded symbolic logic rules.',
+                    limitations: 'Single-layer perceptrons could not solve non-linearly separable problems like the XOR gate, leading to the first AI Winter.',
+                    metricLabel: 'Parameters',
+                    metricValue: '~400 Weights'
+                },
+                {
+                    year: '2012',
+                    era: 'Deep Learning Ignition',
+                    title: 'AlexNet & GPU Convolutions',
+                    creator: 'Krizhevsky, Sutskever & Hinton',
+                    badge: 'Computer Vision',
+                    summary: 'A deep Convolutional Neural Network (CNN) trained on dual NVIDIA GPUs that shattered the ImageNet visual recognition benchmark.',
+                    breakthrough: 'Popularized ReLU activations, Dropout regularization, and massive parallel CUDA GPU training for deep hierarchies.',
+                    limitations: 'Convolutional kernels struggled with long-range sequential dependencies in language and cross-domain generalization.',
+                    metricLabel: 'Parameters',
+                    metricValue: '60 Million'
+                },
+                {
+                    year: '2017',
+                    era: 'The Attention Revolution',
+                    title: 'The Transformer Architecture',
+                    creator: 'Vaswani et al. ("Attention Is All You Need")',
+                    badge: 'Core Architecture',
+                    summary: 'Replaced sequential recurrent networks (RNNs/LSTMs) with parallelizable Multi-Head Self-Attention mechanisms.',
+                    breakthrough: 'Allowed every token in a sequence to attend to every other token simultaneously, unlocking unprecedented scaling laws.',
+                    limitations: 'Quadratic O(N²) memory and compute complexity with respect to sequence length in vanilla attention.',
+                    metricLabel: 'Key Mechanism',
+                    metricValue: 'Self-Attention'
+                },
+                {
+                    year: '2022–2023',
+                    era: 'Generative & Multimodal Explosion',
+                    title: 'RLHF Chatbots & Diffusion Models',
+                    creator: 'Frontier Labs & Open-Source Ecosystem',
+                    badge: 'Generative AI',
+                    summary: 'Alignment via Reinforcement Learning from Human Feedback (RLHF) and Latent Diffusion transformed LLMs and image synthesis into mainstream tools.',
+                    breakthrough: 'Emergent zero-shot instruction following, in-context learning, and photorealistic text-to-image/video generation.',
+                    limitations: 'Prone to confident hallucinations, static knowledge cutoffs, and shallow System-1 next-token impulsiveness.',
+                    metricLabel: 'Scale',
+                    metricValue: '100B–1.7T Params'
+                },
+                {
+                    year: '2024–2025',
+                    era: 'System-2 Thinking & Native Multimodality',
+                    title: 'Test-Time Compute & Reasoning Models',
+                    creator: 'Frontier Reasoning Architectures',
+                    badge: 'Reasoning Paradigm',
+                    summary: 'Models trained via Reinforcement Learning to generate hidden Chain-of-Thought verification traces before emitting final answers.',
+                    breakthrough: 'Shifted scaling from pre-training alone to inference-time compute, achieving PhD-level science, math, and competitive coding performance.',
+                    limitations: 'Higher inference latency and token overhead for complex multi-step verification paths.',
+                    metricLabel: 'Scaling Axis',
+                    metricValue: 'Test-Time RL'
+                },
+                {
+                    year: '2026',
+                    era: 'Autonomous Frontier Era',
+                    title: 'Persistent Multimodal Agents & World Models',
+                    creator: '2026 Frontier Ecosystem',
+                    badge: 'Current Frontier',
+                    summary: 'Native omni-modal models capable of real-time low-latency audio/video streaming, computer-use tool execution, and long-horizon autonomous workflows.',
+                    breakthrough: 'Unified perception, memory, code sandboxing, and multi-agent orchestration operating across 10M+ token contexts and edge NPUs.',
+                    limitations: 'Requires rigorous cryptographic provenance, sandboxing, and continuous alignment auditing.',
+                    metricLabel: 'Capability',
+                    metricValue: 'Omni-Modal Agents'
+                }
+            ];
+
+            const timelineNodesContainer = document.getElementById('timeline-nodes');
+            const timelineDetailCard = document.getElementById('timeline-detail-card');
+            let activeTimelineIndex = 5; // Default to 2026 Frontier
+
+            function renderTimeline() {
+                timelineNodesContainer.innerHTML = timelineData.map((item, idx) => {
+                    const isActive = idx === activeTimelineIndex;
+                    return `
+                        <button 
+                            data-idx="${idx}" 
+                            class="timeline-node-btn flex-shrink-0 min-w-[165px] sm:min-w-[190px] p-4 rounded-2xl border text-left transition-all ${
+                                isActive 
+                                ? 'bg-gradient-to-br from-neonCyan/20 to-neonPurple/20 border-neonCyan shadow-lg shadow-neonCyan/15' 
+                                : 'glass-card border-white/10 hover:border-white/30 opacity-75 hover:opacity-100'
+                            }"
+                        >
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="font-mono font-bold text-sm ${isActive ? 'text-neonCyan' : 'text-slate-300'}">${item.year}</span>
+                                <span class="w-2.5 h-2.5 rounded-full ${isActive ? 'bg-neonCyan animate-ping' : 'bg-slate-600'}"></span>
+                            </div>
+                            <div class="text-xs font-semibold text-white line-clamp-1">${item.title}</div>
+                            <div class="text-[11px] text-slate-400 mt-1 line-clamp-1">${item.badge}</div>
+                        </button>
+                    `;
+                }).join('');
+
+                const current = timelineData[activeTimelineIndex];
+                timelineDetailCard.innerHTML = `
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-8">
+                            <div class="flex flex-wrap items-center gap-3 mb-3">
+                                <span class="px-3 py-1 rounded-full bg-neonCyan/15 text-neonCyan font-mono text-xs font-bold border border-neonCyan/30">
+                                    ${current.year} // ${current.era}
+                                </span>
+                                <span class="text-xs font-mono text-slate-400">Architects: ${current.creator}</span>
+                            </div>
+                            <h3 class="text-2xl sm:text-3xl font-bold text-white mb-4">${current.title}</h3>
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                                ${current.summary}
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="p-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/20">
+                                    <div class="text-xs font-mono text-emerald-400 font-semibold mb-1.5 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-bolt"></i> KEY BREAKTHROUGH
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${current.breakthrough}</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-amber-500/5 border border-amber-500/20">
+                                    <div class="text-xs font-mono text-amber-400 font-semibold mb-1.5 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-triangle-exclamation"></i> ARCHITECTURAL BOTTLENECK
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${current.limitations}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-4 flex flex-col justify-center items-center p-6 rounded-2xl bg-obsidian/70 border border-white/10 text-center">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-neonCyan/20 to-neonPurple/20 border border-neonCyan/30 flex items-center justify-center text-neonCyan text-2xl mb-4">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                            <div class="text-xs font-mono uppercase text-slate-400">${current.metricLabel}</div>
+                            <div class="text-2xl sm:text-3xl font-extrabold gradient-text font-mono mt-1">${current.metricValue}</div>
+                            <div class="mt-6 flex items-center gap-2">
+                                <button id="prev-milestone" class="px-3 py-1.5 rounded-lg glass-card hover:bg-white/10 text-xs font-mono text-slate-300">← Prev</button>
+                                <span class="text-xs font-mono text-slate-500">${activeTimelineIndex + 1} / ${timelineData.length}</span>
+                                <button id="next-milestone" class="px-3 py-1.5 rounded-lg glass-card hover:bg-white/10 text-xs font-mono text-slate-300">Next →</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                document.querySelectorAll('.timeline-node-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        activeTimelineIndex = parseInt(btn.dataset.idx, 10);
+                        renderTimeline();
+                    });
+                });
+
+                document.getElementById('prev-milestone').addEventListener('click', () => {
+                    activeTimelineIndex = (activeTimelineIndex - 1 + timelineData.length) % timelineData.length;
+                    renderTimeline();
+                });
+                document.getElementById('next-milestone').addEventListener('click', () => {
+                    activeTimelineIndex = (activeTimelineIndex + 1) % timelineData.length;
+                    renderTimeline();
+                });
+            }
+
+            renderTimeline();
+
+            // ==========================================
+            // 3. AI CONCEPTS & GLOSSARY EXPLORER
+            // ==========================================
+            const conceptsData = [
+                {
+                    id: 'llm',
+                    title: 'Large Language Models (LLMs)',
+                    category: 'foundation',
+                    tag: 'Foundation Models',
+                    icon: 'fa-brain',
+                    accent: 'text-neonCyan',
+                    summary: 'Transformer neural networks pre-trained on trillions of tokens to model probability distributions over language, code, and structured logic.',
+                    pipeline: ['Tokenization (BPE)', 'Self-Attention Layers', 'Mixture-of-Experts (MoE)', 'Next-Token Sampling'],
+                    example: 'Powering enterprise copilots, semantic translation, and code synthesis.'
+                },
+                {
+                    id: 'rag',
+                    title: 'Retrieval-Augmented Generation (RAG)',
+                    category: 'systems',
+                    tag: 'Knowledge Grounding',
+                    icon: 'fa-database',
+                    accent: 'text-emerald-400',
+                    summary: 'Hybrid architecture that queries external vector/keyword databases at runtime and injects relevant context into the LLM prompt to prevent hallucinations.',
+                    pipeline: ['Query Embedding', 'Hybrid Vector Search', 'Cross-Encoder Rerank', 'Grounded Generation'],
+                    example: 'Querying live internal company SOPs, legal contracts, or real-time financial filings with citations.'
+                },
+                {
+                    id: 'agents',
+                    title: 'Agentic Workflows',
+                    category: 'systems',
+                    tag: 'Autonomous Systems',
+                    icon: 'fa-network-wired',
+                    accent: 'text-neonPurple',
+                    summary: 'AI systems equipped with planning loops, persistent memory, and deterministic tool-calling (APIs, bash, browsers) to complete multi-step goals.',
+                    pipeline: ['Goal Decomposition', 'Tool / Function Call', 'Observation & Reflection', 'Iterative Refinement'],
+                    example: 'An autonomous SWE agent reproducing a GitHub bug, writing a patch, running unit tests, and opening a PR.'
+                },
+                {
+                    id: 'reasoning',
+                    title: 'Reasoning Models (System-2)',
+                    category: 'foundation',
+                    tag: 'Test-Time Compute',
+                    icon: 'fa-chess-knight',
+                    accent: 'text-amber-400',
+                    summary: 'Models trained via Reinforcement Learning to think step-by-step, backtrack from dead ends, and verify hypotheses before outputting a solution.',
+                    pipeline: ['Problem Framing', 'Hidden CoT Exploration', 'Self-Verification Check', 'Synthesized Answer'],
+                    example: 'Solving formal mathematical proofs, complex algorithmic optimization, and multi-constraint scheduling.'
+                },
+                {
+                    id: 'multimodal',
+                    title: 'Native Multimodal AI',
+                    category: 'generative',
+                    tag: 'Omni-Perception',
+                    icon: 'fa-eye',
+                    accent: 'text-pink-400',
+                    summary: 'Unified neural architectures trained end-to-end across text, audio waveforms, images, and video frames within a shared latent token space.',
+                    pipeline: ['Audio/Vision Encoders', 'Unified Latent Space', 'Cross-Modal Attention', 'Streaming Audio/Text Out'],
+                    example: 'Real-time live video tutoring where the AI sees your camera feed and responds with natural prosody.'
+                },
+                {
+                    id: 'diffusion',
+                    title: 'Diffusion & Flow-Matching Models',
+                    category: 'generative',
+                    tag: 'Visual & Media Synthesis',
+                    icon: 'fa-palette',
+                    accent: 'text-sky-400',
+                    summary: 'Generative models that learn to iteratively denoise pure Gaussian static into high-resolution images, 3D assets, and physics-consistent video.',
+                    pipeline: ['Text Prompt Conditioning', 'Latent Noise Init', 'Iterative Denoising Steps', 'VAE Pixel Decoding'],
+                    example: 'Generating studio-grade product renders, architectural visualizations, and controllable video scenes.'
+                },
+                {
+                    id: 'edge',
+                    title: 'Edge AI & Small Language Models',
+                    category: 'deployment',
+                    tag: 'On-Device Intelligence',
+                    icon: 'fa-microchip',
+                    accent: 'text-teal-400',
+                    summary: 'Quantized (4-bit/2-bit) and distilled compact models (1B–8B parameters) running locally on smartphone NPUs and laptops with zero cloud latency.',
+                    pipeline: ['Knowledge Distillation', 'AWQ / GGUF Quantization', 'NPU Hardware Acceleration', 'Local Private Inference'],
+                    example: 'Offline voice assistants, instant privacy-preserving email summarization, and real-time AR glasses.'
+                }
+            ];
+
+            const conceptsGrid = document.getElementById('concepts-grid');
+            const searchInput = document.getElementById('concept-search');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            let currentFilter = 'all';
+            let currentSearch = '';
+
+            function renderConcepts() {
+                const filtered = conceptsData.filter(c => {
+                    const matchesCategory = currentFilter === 'all' || c.category === currentFilter;
+                    const q = currentSearch.toLowerCase();
+                    const matchesQuery = c.title.toLowerCase().includes(q) || 
+                                         c.summary.toLowerCase().includes(q) || 
+                                         c.tag.toLowerCase().includes(q) ||
+                                         c.pipeline.some(step => step.toLowerCase().includes(q));
+                    return matchesCategory && matchesQuery;
+                });
+
+                if (filtered.length === 0) {
+                    conceptsGrid.innerHTML = `
+                        <div class="col-span-full glass-card rounded-2xl p-10 text-center">
+                            <i class="fa-solid fa-satellite-dish text-3xl text-slate-500 mb-3"></i>
+                            <p class="text-slate-300 font-medium">No AI concepts matched "${currentSearch}".</p>
+                            <button id="clear-search-btn" class="mt-3 px-4 py-1.5 rounded-lg bg-neonCyan/20 text-neonCyan text-xs font-mono">Reset Filters</button>
+                        </div>
+                    `;
+                    document.getElementById('clear-search-btn').addEventListener('click', () => {
+                        searchInput.value = '';
+                        currentSearch = '';
+                        currentFilter = 'all';
+                        updateFilterButtons();
+                        renderConcepts();
+                    });
+                    return;
+                }
+
+                conceptsGrid.innerHTML = filtered.map(c => `
+                    <div class="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-mono text-slate-300">
+                                    ${c.tag}
+                                </span>
+                                <div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center ${c.accent} text-lg">
+                                    <i class="fa-solid ${c.icon}"></i>
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2.5">${c.title}</h3>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">
+                                ${c.summary}
+                            </p>
+
+                            <!-- Visual Pipeline Flow -->
+                            <div class="mb-5">
+                                <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-2">Architecture Pipeline</div>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    ${c.pipeline.map((step, i) => `
+                                        <span class="px-2 py-1 rounded-md bg-obsidian/90 border border-white/10 font-mono text-[11px] text-slate-200">
+                                            ${step}
+                                        </span>
+                                        ${i < c.pipeline.length - 1 ? '<span class="text-neonCyan text-xs">→</span>' : ''}
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-white/10 text-xs text-slate-400">
+                            <span class="text-white font-semibold">Real-World Impact:</span> ${c.example}
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            function updateFilterButtons() {
+                filterBtns.forEach(btn => {
+                    if (btn.dataset.filter === currentFilter) {
+                        btn.className = 'filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-neonCyan text-obsidian font-semibold transition-all';
+                    } else {
+                        btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass-card text-slate-300 hover:text-white transition-all';
+                    }
+                });
+            }
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentFilter = btn.dataset.filter;
+                    updateFilterButtons();
+                    renderConcepts();
+                });
+            });
+
+            searchInput.addEventListener('input', (e) => {
+                currentSearch = e.target.value.trim();
+                renderConcepts();
+            });
+
+            // Comparison Matrix Toggle
+            const comparisonMatrix = document.getElementById('comparison-matrix');
+            document.getElementById('toggle-comparison-btn').addEventListener('click', () => {
+                comparisonMatrix.classList.toggle('hidden');
+            });
+            document.getElementById('close-comparison-btn').addEventListener('click', () => {
+                comparisonMatrix.classList.add('hidden');
+            });
+
+            renderConcepts();
+
+            // ==========================================
+            // 4. INTERACTIVE PROMPT PLAYGROUND SIMULATOR
+            // ==========================================
+            const playgroundPresets = {
+                code: {
+                    model: 'frontier-coder-v4.5',
+                    tip: 'Role + Constraint + Output Schema: Explicitly defining runtime constraints and requesting Big-O analysis prevents generic boilerplate.',
+                    prompt: 'Optimize an O(n²) nested loop finding duplicate transaction IDs in a 5M-row stream. Provide TypeScript code using a memory-bounded Set/Bloom approach + complexity breakdown.',
+                    thinking: 'Analyzing memory footprint for 5,000,000 64-bit UUIDs (~160MB raw). HashSet provides O(1) average lookup and O(n) total time. Checking edge cases for sliding window expiration...',
+                    output: `// ✅ Optimized O(n) Stream Deduplicator with Sliding Window Bound
+export class BoundedDeduplicator<T> {
+  private seen = new Set<T>();
+  private queue: T[] = [];
+
+  constructor(private readonly maxCapacity: number = 1_000_000) {}
+
+  public isDuplicate(id: T): boolean {
+    if (this.seen.has(id)) return true;
+
+    // Evict oldest entry when memory bound is reached
+    if (this.queue.length >= this.maxCapacity) {
+      const oldest = this.queue.shift();
+      if (oldest !== undefined) this.seen.delete(oldest);
+    }
+
+    this.seen.add(id);
+    this.queue.push(id);
+    return false;
+  }
+}
+
+/* 📊 COMPLEXITY AUDIT:
+ * • Time Complexity:  O(1) amortized per event | O(N) total stream
+ * • Space Complexity: O(K) strictly capped at maxCapacity
+ * • Throughput Gain:  ~420x faster than nested array scanning on 5M items
+ */`
+                },
+                analyst: {
+                    model: 'frontier-analyst-quant',
+                    tip: 'Few-Shot Metric Anchoring: Specify exact KPI definitions and anomaly thresholds so the model outputs actionable SQL and executive insights.',
+                    prompt: 'Analyze Q4 SaaS churn spike (+2.4% MoM) across Enterprise vs. SMB cohorts. Generate a DuckDB/PostgreSQL cohort retention query and root-cause hypothesis.',
+                    thinking: 'Decomposing churn variance: isolating involuntary payment failures vs. voluntary downgrades. Structuring SQL window function using DATE_TRUNC and LAG()...',
+                    output: `-- 🔍 Cohort Churn & Net Dollar Retention Diagnostic Query
+WITH monthly_cohorts AS (
+  SELECT 
+    segment,
+    DATE_TRUNC('month', billing_date) AS period,
+    COUNT(DISTINCT org_id) AS active_orgs,
+    SUM(mrr_usd) AS total_mrr
+  FROM subscription_ledger
+  WHERE billing_date >= '2026-07-01'
+  GROUP BY 1, 2
+)
+SELECT 
+  segment,
+  period,
+  active_orgs,
+  ROUND((active_orgs - LAG(active_orgs) OVER (PARTITION BY segment ORDER BY period)) * 100.0 / 
+        NULLIF(LAG(active_orgs) OVER (PARTITION BY segment ORDER BY period), 0), 2) AS mom_growth_pct
+FROM monthly_cohorts
+ORDER BY segment, period DESC;
+
+📌 EXECUTIVE SYNTHESIS:
+1. Primary Driver (68% of spike): SMB tier involuntary churn caused by expired virtual cards post-holiday billing cycle.
+2. Enterprise Segment: Remains resilient at 99.1% Gross Retention; expansion MRR up +11.4%.
+3. Recommended Action: Deploy smart retry dunning webhooks 72h prior to card expiration.`
+                },
+                research: {
+                    model: 'frontier-deep-research-rag',
+                    tip: 'Grounded Citation Directives: Instruct the agent to separate verified empirical findings from speculative extrapolations with inline source tags.',
+                    prompt: 'Synthesize recent breakthroughs in Test-Time Compute scaling vs. Pre-Training parameter scaling for mathematical and scientific reasoning.',
+                    thinking: 'Retrieving indexed arXiv benchmarks (2024–2026)... Cross-referencing compute-optimal frontier curves (Chinchilla vs. Inference-Time RL)...',
+                    output: `📚 RESEARCH BRIEF: THE TEST-TIME COMPUTE PARADIGM SHIFT
+
+1. CORE FINDING [Source: Frontier Scaling Laws, 2025–2026]
+   Increasing inference-time compute via Reinforcement Learning-guided Chain-of-Thought (CoT) yields logarithmic accuracy gains comparable to 10x–14x pre-training parameter expansion on verifiable domains (math, formal code, symbolic logic).
+
+2. MECHANISM: PROCESS REWARD MODELS (PRMs)
+   • Outcome Supervision: Rewards only the final answer (prone to lucky guesses).
+   • Process Supervision: Scores every intermediate reasoning step, enabling tree-search (MCTS) and dynamic backtracking when confidence drops.
+
+3. ARCHITECTURAL IMPLICATION
+   Rather than deploying monolithic 2T-parameter models for every query, adaptive routers now dispatch simple queries to fast 8B models and allocate 30s+ of System-2 compute exclusively to high-entropy problems.`
+                },
+                creative: {
+                    model: 'frontier-creative-studio',
+                    tip: 'Sensory Constraints & Negative Rules: Ban cliché AI buzzwords ("tapestry", "delve", "symphony") and enforce concrete sensory details.',
+                    prompt: 'Write a gripping 3-paragraph opening scene for a near-future sci-fi thriller set in an orbital solar-relay station experiencing an unexplained telemetry echo.',
+                    thinking: 'Establishing atmospheric tension without exposition dumps. Focusing on tactile acoustics, orbital mechanics, and micro-gravity sensory cues...',
+                    output: `The coffee sphere didn't drift toward the air scrubber like it was supposed to; it trembled in mid-air, rippling with concentric rings that matched the sub-audible hum vibrating through Commander Rao's boots. Outside the reinforced quartz viewport of Helios-4, the Sahara curved beneath a blinding rim of atmospheric blue, sixty thousand kilometers below their geostationary perch.
+
+"Telemetry Array C just echoed our own diagnostic ping," Maya said, her fingers flying across the capacitive glass console. "Not a reflection off debris. The packet came back 400 milliseconds early—and its checksum signature was rewritten in our own encryption key."
+
+Rao floated closer, killing the cabin's amber work lights until only the cyan glow of the waterfall spectrum illuminated their faces. Across twelve gigahertz bands, an identical rhythmic pulse was steadily synchronizing with the station's master atomic clock.`
+                }
+            };
+
+            let activePersona = 'code';
+            let streamInterval = null;
+
+            const promptTextarea = document.getElementById('playground-prompt');
+            const promptTipText = document.getElementById('prompt-tip-text');
+            const terminalModelBadge = document.getElementById('terminal-model-badge');
+            const playgroundOutput = document.getElementById('playground-output');
+            const thinkingTraceBox = document.getElementById('thinking-trace-box');
+            const thinkingContent = document.getElementById('thinking-content');
+            const thinkingStatus = document.getElementById('thinking-status');
+            const streamMetrics = document.getElementById('stream-metrics');
+            const tempSlider = document.getElementById('temp-slider');
+            const tempVal = document.getElementById('temp-val');
+            const reasoningSelect = document.getElementById('reasoning-select');
+            const reasoningVal = document.getElementById('reasoning-val');
+
+            function loadPersona(personaKey) {
+                activePersona = personaKey;
+                const data = playgroundPresets[personaKey];
+                promptTextarea.value = data.prompt;
+                promptTipText.innerHTML = data.tip;
+                terminalModelBadge.textContent = `model: ${data.model}`;
+
+                document.querySelectorAll('.persona-btn').forEach(btn => {
+                    if (btn.dataset.persona === personaKey) {
+                        btn.classList.add('border-neonCyan', 'bg-neonCyan/10');
+                        btn.classList.remove('border-white/10', 'bg-white/5');
+                    } else {
+                        btn.classList.remove('border-neonCyan', 'bg-neonCyan/10');
+                        btn.classList.add('border-white/10', 'bg-white/5');
+                    }
+                });
+            }
+
+            document.querySelectorAll('.persona-btn').forEach(btn => {
+                btn.addEventListener('click', () => loadPersona(btn.dataset.persona));
+            });
+
+            document.getElementById('reset-prompt-btn').addEventListener('click', () => {
+                loadPersona(activePersona);
+                showToast('Preset prompt restored', 'info');
+            });
+
+            tempSlider.addEventListener('input', (e) => {
+                tempVal.textContent = e.target.value;
+            });
+
+            reasoningSelect.addEventListener('change', (e) => {
+                reasoningVal.textContent = e.target.value;
+            });
+
+            function runSimulation() {
+                if (streamInterval) clearInterval(streamInterval);
+
+                const preset = playgroundPresets[activePersona];
+                const customPrompt = promptTextarea.value.trim();
+                if (!customPrompt) {
+                    showToast('Please enter a prompt before executing.', 'warning');
+                    return;
+                }
+
+                const reasoningMode = reasoningSelect.value;
+                const startTime = performance.now();
+
+                // Show System-2 Thinking Trace if Balanced or High
+                if (reasoningMode !== 'Fast') {
+                    thinkingTraceBox.classList.remove('hidden');
+                    thinkingStatus.textContent = `System-2 Reasoning (${reasoningMode} Effort)...`;
+                    thinkingContent.textContent = preset.thinking;
+                } else {
+                    thinkingTraceBox.classList.add('hidden');
+                }
+
+                playgroundOutput.innerHTML = '<span class="typing-cursor"></span>';
+                const fullResponse = preset.output;
+                let charIndex = 0;
+
+                const delay = reasoningMode === 'High' ? 450 : 120;
+
+                setTimeout(() => {
+                    if (reasoningMode !== 'Fast') {
+                        thinkingStatus.textContent = 'Reasoning trace verified ✓';
+                    }
+
+                    streamInterval = setInterval(() => {
+                        const chunkSize = Math.floor(Math.random() * 5) + 2;
+                        charIndex += chunkSize;
+
+                        if (charIndex >= fullResponse.length) {
+                            playgroundOutput.textContent = fullResponse;
+                            clearInterval(streamInterval);
+                            streamInterval = null;
+                            const elapsed = ((performance.now() - startTime) / 1000).toFixed(2);
+                            const tokenCount = Math.ceil(fullResponse.length / 3.8);
+                            streamMetrics.textContent = `${tokenCount} tokens | ${elapsed}s`;
+                        } else {
+                            playgroundOutput.innerHTML = escapeHtml(fullResponse.slice(0, charIndex)) + '<span class="typing-cursor"></span>';
+                            const elapsed = ((performance.now() - startTime) / 1000).toFixed(1);
+                            const tokenCount = Math.ceil(charIndex / 3.8);
+                            streamMetrics.textContent = `${tokenCount} tokens | ${elapsed}s`;
+                        }
+                    }, 18);
+                }, delay);
+            }
+
+            function escapeHtml(str) {
+                return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            }
+
+            document.getElementById('run-simulation-btn').addEventListener('click', runSimulation);
+
+            // Copy Output using document.execCommand('copy') per environment reliability
+            document.getElementById('copy-output-btn').addEventListener('click', () => {
+                const text = playgroundOutput.innerText;
+                const tempInput = document.createElement('textarea');
+                tempInput.value = text;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast('Simulation output copied to clipboard!', 'success');
+            });
+
+            // Initialize default persona
+            loadPersona('code');
+
+            // ==========================================
+            // 5. LIVE AI ETHICS CHECKLIST & LITERACY QUIZ
+            // ==========================================
+            const checklistItems = [
+                { id: 'c1', title: 'PII Redaction & Data Sanitization', desc: 'Strip personally identifiable information prior to external LLM API calls.' },
+                { id: 'c2', title: 'RAG Citation & Grounding Verification', desc: 'Enforce source attribution to mitigate factual hallucinations.' },
+                { id: 'c3', title: 'Prompt Injection & Jailbreak Guardrails', desc: 'Validate untrusted user inputs and isolate system instructions.' },
+                { id: 'c4', title: 'Human-in-the-Loop (HITL) Escalation', desc: 'Require human sign-off for high-stakes financial, medical, or legal actions.' },
+                { id: 'c5', title: 'Algorithmic Bias & Fairness Auditing', desc: 'Benchmark model outputs across diverse demographic evaluation sets.' },
+                { id: 'c6', title: 'Cryptographic Provenance (C2PA)', desc: 'Watermark AI-generated media for transparent synthetic content disclosure.' }
+            ];
+
+            const checklistContainer = document.getElementById('ethics-checklist');
+            const checkedSet = new Set(['c1', 'c2']); // Pre-check 2 for visual clarity
+
+            function renderChecklist() {
+                checklistContainer.innerHTML = checklistItems.map(item => {
+                    const isChecked = checkedSet.has(item.id);
+                    return `
+                        <label class="flex items-start gap-3.5 p-3.5 rounded-2xl border cursor-pointer transition-all ${
+                            isChecked 
+                            ? 'bg-emerald-500/10 border-emerald-500/40' 
+                            : 'bg-obsidian/60 border-white/10 hover:border-white/25'
+                        }">
+                            <input type="checkbox" data-id="${item.id}" ${isChecked ? 'checked' : ''} class="mt-1 w-4 h-4 accent-emerald-400 rounded cursor-pointer">
+                            <div>
+                                <div class="text-xs sm:text-sm font-semibold text-white">${item.title}</div>
+                                <div class="text-[11px] sm:text-xs text-slate-400 mt-0.5">${item.desc}</div>
+                            </div>
+                        </label>
+                    `;
+                }).join('');
+
+                const count = checkedSet.size;
+                const pct = Math.round((count / checklistItems.length) * 100);
+                document.getElementById('checklist-score-badge').textContent = `${count} / ${checklistItems.length} Verified`;
+                document.getElementById('readiness-percent').textContent = `${pct}%`;
+                document.getElementById('readiness-bar').style.width = `${pct}%`;
+
+                const feedbackEl = document.getElementById('readiness-feedback');
+                if (pct === 100) {
+                    feedbackEl.textContent = '🌟 Production-Ready Governance: Full defense-in-depth safety alignment achieved!';
+                    feedbackEl.className = 'text-xs text-emerald-400 mt-3 font-medium';
+                } else if (pct >= 50) {
+                    feedbackEl.textContent = '⚡ Moderate Safeguards: Good baseline, consider adding HITL and injection defenses.';
+                    feedbackEl.className = 'text-xs text-neonCyan mt-3';
+                } else {
+                    feedbackEl.textContent = '⚠️ High Exposure: Enable grounding, PII redaction, and guardrails before deployment.';
+                    feedbackEl.className = 'text-xs text-amber-400 mt-3';
+                }
+
+                checklistContainer.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                    cb.addEventListener('change', (e) => {
+                        if (e.target.checked) checkedSet.add(e.target.dataset.id);
+                        else checkedSet.delete(e.target.dataset.id);
+                        renderChecklist();
+                    });
+                });
+            }
+
+            renderChecklist();
+
+            // Interactive AI Literacy Quiz
+            const quizQuestions = [
+                {
+                    question: 'Why does Retrieval-Augmented Generation (RAG) reduce hallucinations compared to a standalone LLM?',
+                    options: [
+                        'It permanently updates the neural network weights during every user query.',
+                        'It retrieves authoritative external documents at runtime and grounds the prompt context in verified facts.',
+                        'It reduces the model temperature to exactly zero for all creative tasks.',
+                        'It eliminates the need for tokenization.'
+                    ],
+                    correct: 1,
+                    explanation: 'RAG dynamically fetches relevant chunks from a vector or hybrid index and supplies them as grounding evidence in the context window without retraining weights.'
+                },
+                {
+                    question: 'What distinguishes "System-2" Reasoning Models from traditional autoregressive LLMs?',
+                    options: [
+                        'They only process image and audio inputs, never text.',
+                        'They allocate test-time compute to generate and verify intermediate Chain-of-Thought steps before answering.',
+                        'They run exclusively on CPUs without matrix multiplication.',
+                        'They have zero context window limits.'
+                    ],
+                    correct: 1,
+                    explanation: 'Reasoning models are trained via Reinforcement Learning to think step-by-step, catch logical errors, and verify solutions during inference.'
+                },
+                {
+                    question: 'What is "Prompt Injection" in an LLM-powered application?',
+                    options: [
+                        'Using few-shot examples to improve JSON formatting accuracy.',
+                        'Untrusted user or retrieved data containing adversarial instructions that hijack the model’s intended behavior.',
+                        'Compressing a model from 16-bit floats to 4-bit integers.',
+                        'Caching frequent system prompts to save API latency.'
+                    ],
+                    correct: 1,
+                    explanation: 'Prompt injection occurs when malicious text tricks the model into ignoring developer guardrails or exfiltrating sensitive context.'
+                },
+                {
+                    question: 'Which technique allows a 7-billion parameter model to run efficiently on a smartphone NPU?',
+                    options: [
+                        '4-bit Quantization (e.g., AWQ / GGUF)',
+                        'Increasing batch size to 4,096',
+                        'Training from scratch on every boot',
+                        'Expanding precision to 64-bit floating point'
+                    ],
+                    correct: 0,
+                    explanation: 'Quantization reduces weight precision (e.g., from FP16 to INT4), dramatically lowering VRAM/RAM bandwidth requirements while preserving reasoning accuracy.'
+                },
+                {
+                    question: 'In an Agentic AI workflow, what is the primary role of "Tool Calling" (Function Calling)?',
+                    options: [
+                        'Generating decorative CSS gradients automatically.',
+                        'Enabling the model to output structured arguments to execute external APIs, databases, or code sandboxes.',
+                        'Increasing the parameter count of the Transformer.',
+                        'Preventing the user from editing prompts.'
+                    ],
+                    correct: 1,
+                    explanation: 'Tool calling bridges language reasoning with deterministic software execution—allowing agents to query live APIs, run code, and interact with environments.'
+                }
+            ];
+
+            let currentQuizIdx = 0;
+            let quizScore = 0;
+            let questionAnswered = false;
+
+            const quizQuestionEl = document.getElementById('quiz-question');
+            const quizOptionsEl = document.getElementById('quiz-options');
+            const quizExplanationEl = document.getElementById('quiz-explanation');
+            const quizProgressLabel = document.getElementById('quiz-progress-label');
+            const quizScoreTracker = document.getElementById('quiz-score-tracker');
+            const nextQuestionBtn = document.getElementById('next-question-btn');
+
+            function renderQuizQuestion() {
+                questionAnswered = false;
+                nextQuestionBtn.disabled = true;
+                quizExplanationEl.classList.add('hidden');
+
+                if (currentQuizIdx >= quizQuestions.length) {
+                    const pct = Math.round((quizScore / quizQuestions.length) * 100);
+                    quizProgressLabel.textContent = 'Benchmark Complete';
+                    quizQuestionEl.innerHTML = `AI Literacy Assessment Complete! <span class="gradient-text">You scored ${quizScore} / ${quizQuestions.length} (${pct}%)</span>`;
+                    quizOptionsEl.innerHTML = `
+                        <div class="p-6 rounded-2xl bg-obsidian/70 border border-neonCyan/30 text-center">
+                            <i class="fa-solid fa-award text-4xl text-neonCyan mb-3"></i>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                ${pct >= 80 
+                                    ? 'Frontier Architect Tier: You demonstrate strong command over modern LLM architectures, reasoning systems, and AI security.' 
+                                    : 'Emerging AI Explorer: Review the Concepts Explorer and Ethics Checklist above, then retake the benchmark to sharpen your score!'}
+                            </p>
+                        </div>
+                    `;
+                    nextQuestionBtn.classList.add('hidden');
+                    return;
+                }
+
+                nextQuestionBtn.classList.remove('hidden');
+                nextQuestionBtn.innerHTML = currentQuizIdx === quizQuestions.length - 1 
+                    ? 'View Final Score <i class="fa-solid fa-flag-checkered ml-1"></i>' 
+                    : 'Next Question <i class="fa-solid fa-arrow-right ml-1"></i>';
+
+                const q = quizQuestions[currentQuizIdx];
+                quizProgressLabel.textContent = `Question ${currentQuizIdx + 1} of ${quizQuestions.length}`;
+                quizScoreTracker.textContent = `Score: ${quizScore}`;
+                quizQuestionEl.textContent = q.question;
+
+                quizOptionsEl.innerHTML = q.options.map((opt, idx) => `
+                    <button 
+                        data-opt="${idx}" 
+                        class="quiz-opt-btn w-full text-left p-4 rounded-2xl bg-obsidian/70 border border-white/10 hover:border-neonPurple/50 text-xs sm:text-sm text-slate-200 transition-all flex items-center gap-3"
+                    >
+                        <span class="w-6 h-6 rounded-lg bg-white/5 border border-white/15 flex items-center justify-center font-mono text-xs flex-shrink-0">
+                            ${String.fromCharCode(65 + idx)}
+                        </span>
+                        <span>${opt}</span>
+                    </button>
+                `).join('');
+
+                document.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+                    btn.addEventListener('click', () => handleQuizAnswer(parseInt(btn.dataset.opt, 10)));
+                });
+            }
+
+            function handleQuizAnswer(selectedIdx) {
+                if (questionAnswered) return;
+                questionAnswered = true;
+                nextQuestionBtn.disabled = false;
+
+                const q = quizQuestions[currentQuizIdx];
+                const isCorrect = selectedIdx === q.correct;
+                if (isCorrect) quizScore++;
+
+                quizScoreTracker.textContent = `Score: ${quizScore}`;
+
+                document.querySelectorAll('.quiz-opt-btn').forEach((btn, idx) => {
+                    btn.disabled = true;
+                    if (idx === q.correct) {
+                        btn.classList.remove('border-white/10', 'bg-obsidian/70');
+                        btn.classList.add('border-emerald-500', 'bg-emerald-500/15', 'text-white');
+                    } else if (idx === selectedIdx && !isCorrect) {
+                        btn.classList.remove('border-white/10', 'bg-obsidian/70');
+                        btn.classList.add('border-rose-500', 'bg-rose-500/15', 'text-rose-200');
+                    } else {
+                        btn.classList.add('opacity-50');
+                    }
+                });
+
+                quizExplanationEl.classList.remove('hidden');
+                quizExplanationEl.innerHTML = `
+                    <strong class="${isCorrect ? 'text-emerald-400' : 'text-rose-400'}">
+                        ${isCorrect ? '✓ Correct!' : '✕ Not quite.'}
+                    </strong> ${q.explanation}
+                `;
+            }
+
+            nextQuestionBtn.addEventListener('click', () => {
+                currentQuizIdx++;
+                renderQuizQuestion();
+            });
+
+            document.getElementById('restart-quiz-btn').addEventListener('click', () => {
+                currentQuizIdx = 0;
+                quizScore = 0;
+                renderQuizQuestion();
+                showToast('AI Literacy Quiz reset', 'info');
+            });
+
+            renderQuizQuestion();
+        });
+    </script>
+</body>
+</html>
+```
